@@ -1,13 +1,13 @@
 # RemitBridge
 
-Marketing site for RemitBridge: a USD wallet, global remittance and virtual cards.
+Marketing site and developer docs for RemitBridge: a self-custody USD wallet on a global payment rail, with remittance, local payments and virtual cards.
 Next.js 16 (App Router), React 19, Tailwind CSS 4.
 
 ## Run it
 
 ```bash
 pnpm install
-cp .env.example .env.local   # then fill in the values
+cp .env.example .env.local   # optional: set the site URL
 pnpm dev                     # http://localhost:3000
 pnpm build && pnpm start     # production
 ```
@@ -16,7 +16,8 @@ pnpm build && pnpm start     # production
 
 | What | File |
 | --- | --- |
-| Brand name, contact details, nav, footer links, licence notice | `lib/site.ts` |
+| Brand name, contact details, nav, footer links, app link, API base URL, licence notice | `lib/site.ts` |
+| API docs content | `lib/docs.ts` |
 | Fees (transfer %, minimum, card price) | `lib/pricing.ts` |
 | Countries and payout methods | `lib/corridors.ts` |
 | Exchange-rate source (mid-market, cached 1 hour) | `lib/rates.ts` |
@@ -25,29 +26,16 @@ pnpm build && pnpm start     # production
 Pricing, FAQ answers and the calculator all read from `lib/pricing.ts`, so a fee change
 only needs editing once.
 
-## Waitlist
+## Get the app flow
 
-The sign-up forms post to `app/api/waitlist/route.ts`, which stores signups in Supabase.
-Create the table once:
+Every "Get the app" button goes to `/app`, which sends phones to the OneLink in `lib/site.ts`
+(`appDownloadUrl`) and everyone else to `/download` (QR code + button).
 
-```sql
-create table public.waitlist (
-  id uuid primary key default gen_random_uuid(),
-  email text not null unique,
-  country text,
-  interests text[] not null default '{}',
-  source text,
-  created_at timestamptz not null default now()
-);
+## Developer docs
 
-alter table public.waitlist enable row level security;
-
--- Only needed if you use NEXT_PUBLIC_SUPABASE_ANON_KEY instead of the service role key:
--- create policy "anyone can join" on public.waitlist for insert to anon with check (true);
-```
-
-Set `SUPABASE_SERVICE_ROLE_KEY` (recommended) or `NEXT_PUBLIC_SUPABASE_ANON_KEY` in your host's
-environment. Without either, the form tells visitors to email support instead.
+`/developers` renders from `lib/docs.ts` (endpoints, parameters, curl/Node/Python samples,
+webhook events). The API described there is a proposed design: edit it to match your backend
+and set `apiBaseUrl` in `lib/site.ts`.
 
 ## Before you launch
 
