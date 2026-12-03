@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Faq from "@/components/Faq";
-import WaitlistCta from "@/components/WaitlistCta";
+import GetAppCta from "@/components/GetAppCta";
 import { ButtonLink, Container, Section } from "@/components/ui";
 import { pricing } from "@/lib/pricing";
 
@@ -54,7 +54,7 @@ export default function PricingPage() {
         </Container>
 
         <Container className="mt-16">
-          <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
+          <ul className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
             {plans.map((plan) => (
               <li key={plan.name} className="flex flex-col border-t border-ink pt-6">
                 <h2 className="text-lg font-semibold">{plan.name}</h2>
@@ -87,7 +87,7 @@ export default function PricingPage() {
       </section>
 
       <Section tone="mist">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="max-w-md font-display text-3xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">
             Questions about fees
           </h2>
@@ -110,7 +110,7 @@ export default function PricingPage() {
         </Container>
       </Section>
 
-      <WaitlistCta />
+      <GetAppCta />
     </>
   );
 }
