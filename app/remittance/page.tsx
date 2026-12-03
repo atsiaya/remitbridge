@@ -47,7 +47,7 @@ export default async function RemittancePage() {
       ]}
       extra={
         <Section>
-          <Container className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+          <Container className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
             <SectionHeading
               title="Try a transfer."
               body={`The fee is ${pricing.transferFeePercent}% of the amount you send, with a minimum of $${pricing.transferMinFeeUsd.toFixed(2)}. Pick a country to see what arrives.`}
