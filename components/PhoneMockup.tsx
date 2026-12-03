@@ -1,7 +1,7 @@
 import { Check, CreditCard, Plus, Send } from "lucide-react";
 
 const actions = [
-  { label: "Add", Icon: Plus },
+  { label: "Add cash", Icon: Plus },
   { label: "Send", Icon: Send },
   { label: "Cards", Icon: CreditCard },
 ];
@@ -13,24 +13,26 @@ const activity = [
 ];
 
 /** Illustrative wallet screen. Not live data. */
-export default function PhoneMockup() {
+export default function PhoneMockup({ toast = true }: { toast?: boolean }) {
   return (
     <div
       role="img"
-      aria-label="Illustration of the RemitBridge app showing a USD balance, quick actions and recent activity"
+      aria-label="Illustration of the RemitBridge app showing a balance, quick actions and recent activity"
       className="relative mx-auto w-[300px]"
     >
       <div className="rounded-[46px] bg-ink p-2.5 shadow-[0_30px_80px_-30px_rgba(18,18,18,0.45)]">
         <div className="h-[600px] overflow-hidden rounded-[38px] bg-paper px-5 pt-5 text-left">
           <div className="mx-auto h-5 w-24 rounded-full bg-ink" />
 
-          <p className="mt-8 text-sm text-muted">USD balance</p>
-          <p className="mt-1 font-display text-[2.6rem] font-semibold leading-none tracking-tight">
-            $2,480.00
-          </p>
-          <p className="mt-2 text-sm text-muted">About KES 321,036</p>
+          <div className="mt-6 rounded-3xl bg-brand p-5 text-paper">
+            <p className="text-sm text-paper/80">Balance</p>
+            <p className="mt-1 font-display text-[2.4rem] font-semibold leading-none tracking-tight">
+              $2,480.00
+            </p>
+            <p className="mt-2 text-sm text-paper/80">About KES 321,036</p>
+          </div>
 
-          <div className="mt-7 grid grid-cols-3 gap-3">
+          <div className="mt-5 grid grid-cols-3 gap-3">
             {actions.map(({ label, Icon }) => (
               <div
                 key={label}
@@ -46,7 +48,7 @@ export default function PhoneMockup() {
           <ul className="mt-3 divide-y divide-line">
             {activity.map((row) => (
               <li key={row.title} className="flex items-center gap-3 py-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sun-soft text-xs font-semibold">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs text-brand-deep font-semibold">
                   {row.initials}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -60,15 +62,17 @@ export default function PhoneMockup() {
         </div>
       </div>
 
-      <div className="rb-toast absolute -left-56 top-[240px] hidden items-center gap-3 rounded-2xl bg-sun px-4 py-3 text-left shadow-lg md:flex">
-        <span className="flex size-8 items-center justify-center rounded-full bg-ink text-paper">
-          <Check className="size-4" />
-        </span>
-        <span>
-          <span className="block text-sm font-semibold">KES 25,579 delivered</span>
-          <span className="block text-xs text-ink/70">To Amina in Nairobi, just now</span>
-        </span>
-      </div>
+      {toast ? (
+        <div className="rb-toast absolute -left-56 top-[240px] hidden items-center gap-3 rounded-2xl bg-brand-bright px-4 py-3 text-left shadow-lg md:flex">
+          <span className="flex size-8 items-center justify-center rounded-full bg-ink text-paper">
+            <Check className="size-4" />
+          </span>
+          <span>
+            <span className="block text-sm font-semibold">KES 25,579 delivered</span>
+            <span className="block text-xs text-ink/70">To Amina in Nairobi, just now</span>
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }

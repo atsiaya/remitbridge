@@ -15,11 +15,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label="RemitBridge home" onClick={() => setOpen(false)}>
+        <Link
+          href="/"
+          aria-label="RemitBridge home"
+          onClick={() => setOpen(false)}
+          className="flex h-11 items-center"
+        >
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {nav.map((item) => {
             const current = pathname === item.href;
             return (
@@ -27,7 +32,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={current ? "page" : undefined}
-                className={`text-[15px] transition-colors hover:text-ink ${
+                className={`whitespace-nowrap text-[15px] transition-colors hover:text-ink ${
                   current ? "text-ink" : "text-muted"
                 }`}
               >
@@ -38,10 +43,14 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-      
+          <div className="hidden sm:block">
+            <ButtonLink href="/app" variant="brand" prefetch={false}>
+              Get the app
+            </ButtonLink>
+          </div>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-mist md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-mist lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -53,7 +62,7 @@ export default function Header() {
       </Container>
 
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-paper md:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-paper lg:hidden">
           <Container className="flex flex-col py-3">
             <nav aria-label="Mobile" className="flex flex-col">
               {nav.map((item) => (
@@ -68,8 +77,8 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
-            <ButtonLink href="/get-started" size="lg" className="my-5 w-full">
-              Join the waitlist
+            <ButtonLink href="/app" variant="brand" size="lg" prefetch={false} className="my-5 w-full">
+              Get the app
             </ButtonLink>
           </Container>
         </div>

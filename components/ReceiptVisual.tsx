@@ -29,7 +29,7 @@ export default function ReceiptVisual() {
         ))}
       </dl>
 
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-sun-soft px-3.5 py-1.5 text-sm font-medium">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-medium">
         <Check className="size-4" />
         Delivered to mobile money
       </p>

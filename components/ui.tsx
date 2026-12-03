@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "sun";
+type Variant = "primary" | "secondary" | "brand" | "bright";
 type Size = "md" | "lg";
 
 const base =
@@ -10,7 +11,8 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-paper hover:bg-ink/85",
   secondary: "border border-line bg-paper text-ink hover:bg-mist",
-  sun: "bg-sun text-ink hover:bg-sun/90",
+  brand: "bg-brand text-paper hover:bg-brand-deep",
+  bright: "bg-brand-bright text-ink hover:bg-brand-bright/85",
 };
 
 const sizes: Record<Size, string> = {
@@ -32,15 +34,17 @@ export function ButtonLink({
   variant = "primary",
   size = "md",
   className = "",
+  prefetch,
 }: {
   href: string;
   children: ReactNode;
   variant?: Variant;
   size?: Size;
   className?: string;
+  prefetch?: boolean;
 }) {
   return (
-    <Link href={href} className={buttonClasses(variant, size, className)}>
+    <Link href={href} prefetch={prefetch} className={buttonClasses(variant, size, className)}>
       {children}
     </Link>
   );
@@ -110,5 +114,50 @@ export function SectionHeading({
         </p>
       ) : null}
     </div>
+  );
+}
+
+/** Soft grey rounded panel (the MiniPay-style info card). */
+export function Panel({
+  children,
+  className = "",
+  tone = "mist",
+}: {
+  children: ReactNode;
+  className?: string;
+  tone?: "mist" | "paper" | "ink" | "brand";
+}) {
+  const tones = {
+    mist: "bg-mist text-ink",
+    paper: "bg-paper text-ink",
+    ink: "bg-ink text-paper",
+    brand: "bg-brand text-paper",
+  };
+  return (
+    <div className={`rounded-3xl p-7 sm:p-9 ${tones[tone]} ${className}`.trim()}>
+      {children}
+    </div>
+  );
+}
+
+/** Check-marked bullet list. */
+export function CheckList({
+  items,
+  className = "",
+}: {
+  items: string[];
+  className?: string;
+}) {
+  return (
+    <ul className={`space-y-4 ${className}`.trim()}>
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3">
+          <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-paper">
+            <Check className="size-3.5" aria-hidden="true" />
+          </span>
+          <span className="leading-relaxed">{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
