@@ -8,7 +8,7 @@ const routes = [
   "/cards",
   "/pricing",
   "/company",
-  "/get-started",
+  "/developers",
   "/download",
   "/terms-of-service",
   "/privacy-policy",
