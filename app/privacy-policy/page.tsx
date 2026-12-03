@@ -24,14 +24,14 @@ export default function PrivacyPage() {
         {
           heading: "What we collect",
           body: [
-            "On this website: your email address, country and interests if you join the waitlist, plus basic technical data such as your browser and approximate location from your IP address.",
+            "On this website: basic technical data such as your browser and approximate location from your IP address.",
             "When you open an account: your name, contact details, date of birth, identity documents and other information we need to verify you, along with details of your transactions and the recipients you send money to.",
           ],
         },
         {
           heading: "How we use it",
           body: [
-            "To run the waitlist and contact you about early access; to open and operate your account; to process transfers and card payments; to verify identity, prevent fraud and meet legal obligations; and to improve and secure our services.",
+            "To open and operate your account; to process transfers and card payments; to verify identity, prevent fraud and meet legal obligations; and to improve and secure our services.",
           ],
         },
         {
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         {
           heading: "How long we keep it",
           body: [
-            "Waitlist details are kept until you ask us to remove them or until we've finished the launch in your region. Account and transaction records are kept for as long as the law requires after your account closes.",
+            "Account and transaction records are kept for as long as the law requires after your account closes.",
           ],
         },
         {
