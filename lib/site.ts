@@ -3,13 +3,20 @@
 
 export const site = {
   name: "RemitBridge",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://remitbridge.com",
-  tagline: "Dollars that go wherever you do.",
+  // Order: explicit setting, then the Vercel production domain, then the planned domain.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://remitbridge.com"),
+  tagline: "Your money, on a global payment rail.",
   description:
-    "Hold USD in a wallet, send money across borders, and pay online with virtual cards. One account, with fees shown before you confirm.",
+    "A self-custody USD wallet on a global payment rail. Hold dollars, send money across borders, pay locally and spend online with virtual cards.",
   email: "support@remitbridge.com",
   /** AppsFlyer OneLink: sends iPhone users to the App Store and Android users to Google Play. */
   appDownloadUrl: "https://onelink.to/z2cnq7",
+  /** Base URL shown in the developer docs. Change when your API goes live. */
+  apiBaseUrl: "https://api.remitbridge.com/v1",
   phone: "+254721901999",
   phoneDisplay: "+254 721 901 999",
   /**
@@ -25,6 +32,7 @@ export const nav = [
   { label: "Send money", href: "/remittance" },
   { label: "Cards", href: "/cards" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Developers", href: "/developers" },
   { label: "Company", href: "/company" },
 ] as const;
 
@@ -34,11 +42,16 @@ export const footerLinks = {
     { label: "Send money", href: "/remittance" },
     { label: "Virtual cards", href: "/cards" },
     { label: "Pricing", href: "/pricing" },
+    { label: "Get the app", href: "/download" },
+  ],
+  Developers: [
+    { label: "API documentation", href: "/developers" },
+    { label: "Quickstart", href: "/developers#quickstart" },
+    { label: "Webhooks", href: "/developers#webhooks" },
   ],
   Company: [
     { label: "About", href: "/company" },
     { label: "Contact", href: "/company#contact" },
-    { label: "Join the waitlist", href: "/get-started" },
   ],
   Legal: [
     { label: "Terms of service", href: "/terms-of-service" },
