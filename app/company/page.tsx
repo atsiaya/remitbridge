@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Eye, LifeBuoy, ShieldCheck } from "lucide-react";
-import WaitlistCta from "@/components/WaitlistCta";
+import GetAppCta from "@/components/GetAppCta";
 import { Container, Section, SectionHeading } from "@/components/ui";
 import { site } from "@/lib/site";
 
@@ -49,7 +49,7 @@ export default function CompanyPage() {
       <Section tone="mist">
         <Container>
           <SectionHeading title="What we hold ourselves to." />
-          <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          <ul className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
             {principles.map(({ title, body, Icon }) => (
               <li key={title} className="flex gap-4">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper">
@@ -66,7 +66,7 @@ export default function CompanyPage() {
       </Section>
 
       <Section id="contact">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading title="Get in touch." />
           <dl className="divide-y divide-line border-y border-line text-lg">
             <div className="flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:justify-between">
@@ -74,7 +74,7 @@ export default function CompanyPage() {
               <dd>
                 <a
                   href={`mailto:${site.email}`}
-                  className="font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+                  className="inline-block py-2 font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
                 >
                   {site.email}
                 </a>
@@ -85,7 +85,7 @@ export default function CompanyPage() {
               <dd>
                 <a
                   href={`tel:${site.phone}`}
-                  className="font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+                  className="inline-block py-2 font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
                 >
                   {site.phoneDisplay}
                 </a>
@@ -99,7 +99,7 @@ export default function CompanyPage() {
         </Container>
       </Section>
 
-      <WaitlistCta />
+      <GetAppCta />
     </>
   );
 }
