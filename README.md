@@ -1,6 +1,4 @@
-# RemitBridge
-
-Marketing site and developer docs for RemitBridge: a self-custody USD wallet on a global payment rail, with remittance, local payments and virtual cards.
+RemitBridge: a self-custody USD wallet on a global payment rail, with remittance, local payments and virtual cards.
 Next.js 16 (App Router), React 19, Tailwind CSS 4.
 
 ## Run it
